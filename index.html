@@ -1,0 +1,7 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اختبار</title></head>
+<body style="background:#f6d9b8;color:#162a3a;font:20px Tahoma;text-align:center;padding:24px">
+<h1>الصفحة فتحت</h1><button id="b" style="font-size:20px;padding:12px 24px">جرّب الكاميرا</button><p id="m"></p>
+<video id="v" playsinline muted autoplay style="width:100%"></video>
+<script>
+b.onclick=async()=>{try{v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});await v.play();m.textContent='الكاميرا شغالة'}catch(e){m.textContent='مشكلة في الكاميرا: '+e.name}};
+</script></body></html>
