@@ -12,6 +12,11 @@ const facts=[
 'للنسيج في أخميم تاريخ قديم، فقد ذكر الجغرافي اليوناني سترابو أن نسج الكتان كان من صناعات المدينة.',
 'تعد مقابر أخميم من أهم المصادر التي خرجت منها منسوجات جميلة من العصرين الروماني والمسيحي.',
 'تشتهر أخميم بالنسيج اليدوي، وينسج حرفيوها على الأنوال أقمشة من الحرير والقطن.'];
+const spoken=[
+'عُرِفَتْ أَخْمِيمُ قَدِيمًا بِاسْمِ إِيبُو، وَسَمَّاهَا الْيُونَانِيُّونَ بَانُوبُولِيس. وَفِيهَا تِمْثَالٌ ضَخْمٌ لِلْمَلِكَةِ مِيرِيت آمُون، ابْنَةِ رَمْسِيسَ الثَّانِي، يَبْلُغُ طُولُهُ نَحْوَ أَحَدَ عَشَرَ مِتْرًا.',
+'لِلنَّسِيجِ فِي أَخْمِيمَ تَارِيخٌ قَدِيمٌ، فَقَدْ ذَكَرَ الْجُغْرَافِيُّ الْيُونَانِيُّ سْتْرَابُو أَنَّ نَسْجَ الْكَتَّانِ كَانَ مِنْ صِنَاعَاتِ الْمَدِينَةِ.',
+'تُعَدُّ مَقَابِرُ أَخْمِيمَ مِنْ أَهَمِّ الْمَصَادِرِ الَّتِي خَرَجَتْ مِنْهَا مَنْسُوجَاتٌ جَمِيلَةٌ مِنَ الْعَصْرَيْنِ الرُّومَانِيِّ وَالْمَسِيحِيِّ.',
+'تَشْتَهِرُ أَخْمِيمُ بِالنَّسِيجِ الْيَدَوِيِّ، وَيَنْسِجُ حِرَفِيُّوهَا عَلَى الْأَنْوَالِ أَقْمِشَةً مِنَ الْحَرِيرِ وَالْقُطْنِ.'];
 let ac,master,muted=false,source,current=-1,ticket=0;const clips=[];
 const synth=window.speechSynthesis;
 function initAudio(){if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -21,7 +26,7 @@ if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}}a
 function stopSound(){ticket++;current=-1;if(source){try{source.stop()}catch(e){}source=null}if(synth)synth.cancel()}
 async function playSound(n){stopSound();current=n;if(muted||!ac)return;const mine=ticket,clip=await clips[n];if(mine!==ticket)return;ac.resume();
 if(clip){source=ac.createBufferSource();source.buffer=clip;source.connect(master);source.start()}
-else if(synth){const u=new SpeechSynthesisUtterance(facts[n]);u.lang='ar-SA';const ar=synth.getVoices().filter(v=>v.lang.startsWith('ar'));const v=ar.find(v=>/premium|enhanced/i.test(v.voiceURI+v.name))||ar[0];if(v)u.voice=v;u.rate=1.15;synth.speak(u)}}
+else if(synth){const u=new SpeechSynthesisUtterance(spoken[n]);u.lang='ar-SA';const ar=synth.getVoices().filter(v=>v.lang.startsWith('ar'));const v=ar.find(v=>/premium|enhanced/i.test(v.voiceURI+v.name))||ar[0];if(v)u.voice=v;u.rate=1.05;synth.speak(u)}}
 const C={r:'#a82a15',n:'#162a3a',c:'#f2dfbd',o:'#dc8a22'};
 function motif(n,i,j,cols){const e=Math.min(i,cols-1-i),mid=(cols-1)/2,dx=Math.abs(i-mid);
 if(n===0){if(e<2)return C.n;if(e<4)return C.o;if(e<5)return C.r;const d=Math.floor(dx+Math.abs((j%22)-10.5)*.8);return d<2?C.c:d<4?C.r:d<8?C.c:d<9?C.n:(j%22<2?C.r:C.n)}
